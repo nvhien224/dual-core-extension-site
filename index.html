@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Dual-Core Workflow Documentation</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #111827;
+        --muted: #4b5563;
+        --card: #f9fafb;
+        --border: #e5e7eb;
+        --link: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1020;
+          --fg: #f3f4f6;
+          --muted: #cbd5e1;
+          --card: #111827;
+          --border: #1f2937;
+          --link: #60a5fa;
+        }
+      }
+      body {
+        margin: 0;
+        font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      h1, h2, h3 {
+        line-height: 1.25;
+      }
+      .lede, .meta {
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      a {
+        color: var(--link);
+      }
+      ul {
+        padding-left: 1.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy Policy — Dual-Core Workflow Documentation</h1>
+      <p class="meta">Last updated: 2026-04-26</p>
+      <p class="lede">Dual-Core Workflow Documentation is a Chrome extension that helps users turn live browser workflows and YouTube tutorial pages into draft SOPs and checklists inside the extension popup workspace.</p>
+
+      <h2>1. Information the extension processes</h2>
+      <p>Depending on which feature a user actively uses, the extension may process the following categories of information:</p>
+
+      <h3>Workflow recording data</h3>
+      <ul>
+        <li>page URL</li>
+        <li>page title</li>
+        <li>click events</li>
+        <li>element labels such as visible text, <code>aria-label</code>, element ID, or tag name</li>
+        <li>simple selectors such as element ID, <code>data-testid</code>, or tag name</li>
+        <li>input/textarea interaction metadata such as field label, placeholder, or name, without raw typed values</li>
+        <li>timestamps associated with recorded events</li>
+      </ul>
+      <p>Sensitive-looking field metadata may be sanitized during capture and draft generation. For example, password/token/API-key style labels or selectors may be replaced with generic wording such as <code>sensitive field</code>.</p>
+
+      <h3>YouTube page and transcript data</h3>
+      <ul>
+        <li>the YouTube watch URL</li>
+        <li>the video title</li>
+        <li>transcript or caption segments, when available</li>
+        <li>limited transcript preview data shown in the popup</li>
+      </ul>
+
+      <h3>Local draft and session state</h3>
+      <ul>
+        <li>current draft content</li>
+        <li>recent draft summaries</li>
+        <li>local session state such as workflow status and active draft identifiers</li>
+      </ul>
+
+      <h3>Analytics data</h3>
+      <p>If the extension is built with a Google Analytics Measurement ID, the popup UI may send limited analytics events such as popup screen views, mode selection, recorder start/stop actions, video analysis actions, draft-generation actions, and limited operational metadata.</p>
+      <p>If no Measurement ID is configured at build time, analytics remain disabled.</p>
+
+      <h2>2. How information is used</h2>
+      <ul>
+        <li>to let users record a workflow from the active tab</li>
+        <li>to extract transcript data from YouTube videos when the user requests it</li>
+        <li>to generate SOP/checklist drafts in the popup workspace</li>
+        <li>to persist drafts locally for continuity inside the extension UI</li>
+        <li>to measure high-level product usage in the popup UI if analytics is enabled</li>
+      </ul>
+
+      <h2>3. What is stored locally</h2>
+      <p>Draft and session information is stored locally using the extension UI's local browser storage mechanisms. Users should assume that draft content created in the extension remains locally stored until cleared or replaced.</p>
+
+      <h2>4. What may be sent off-device</h2>
+      <ul>
+        <li>If analytics is enabled in the build, the popup may load Google Analytics from <code>https://www.googletagmanager.com/gtag/js</code> and send limited analytics event data.</li>
+        <li>When a user analyzes a YouTube page and captions are available, the extension may request the caption track URL associated with that page in order to retrieve transcript text.</li>
+      </ul>
+
+      <h2>5. What is not intended to be sent in analytics</h2>
+      <p>The popup analytics implementation is intended to send limited operational metadata only. It is not intended to send:</p>
+      <ul>
+        <li>full generated SOP/checklist drafts as analytics event parameters</li>
+        <li>transcript bodies as analytics event parameters</li>
+        <li>freeform recorder input values as analytics event parameters</li>
+        <li>secrets or tokens as analytics event parameters</li>
+      </ul>
+
+      <h2>6. Permissions</h2>
+      <p>The extension currently requests:</p>
+      <ul>
+        <li><code>storage</code></li>
+        <li><code>activeTab</code></li>
+        <li><code>scripting</code></li>
+        <li>host access for <code>https://www.youtube.com/*</code></li>
+      </ul>
+
+      <h2>7. User control</h2>
+      <ul>
+        <li>Users choose whether to start recorder mode.</li>
+        <li>Users choose whether to analyze a YouTube page.</li>
+        <li>Users can reset local drafts in the workspace.</li>
+        <li>Users can use builds without analytics enabled.</li>
+        <li>Users can uninstall the extension.</li>
+      </ul>
+
+      <h2>8. Contact</h2>
+      <div class="card">
+        <p><strong>Support email:</strong> <a href="mailto:contact.hnv@gmail.com">contact.hnv@gmail.com</a></p>
+        <p><strong>Project repository:</strong> <a href="https://github.com/nvhien224/dual-core-extension">https://github.com/nvhien224/dual-core-extension</a></p>
+      </div>
+    </main>
+  </body>
+</html>
